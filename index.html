@@ -231,18 +231,37 @@ main{position:relative;z-index:2;background:transparent;text-shadow:var(--shadow
   margin-top:72px;padding-top:20px;border-top:1px solid var(--line);
   font-size:14px;
 }
+.foot a{text-decoration:none;transition:color .2s}
+.foot a:hover{color:var(--ink)}
+.socials{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.socials a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 18px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink);
+  transition:border-color .25s, box-shadow .25s, transform .25s;
+}
+.socials a:hover{transform:translateY(-2px);border-color:rgb(var(--accent-rgb) / .55);box-shadow:0 0 0 3px rgb(var(--accent-rgb) / .14), 0 8px 26px rgba(0,0,0,.45)}
+.socials svg{width:13px;height:13px;flex:none;opacity:.6;transition:transform .25s, opacity .25s}
+.socials a:hover svg{transform:translate(2px,-2px);opacity:1}
 </style>
 <section data-light="white" id="contact" class="sec end">
   <div class="col">
     <h2>Join the chain.</h2>
     <p>Drops, collabs or just a conversation. One message is all it takes to start.</p>
-    <a class="pill" href="#top">Get in touch
+    <a class="pill" href="mailto:nvictes@gmail.com">Get in touch
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
+    <ul class="socials" aria-label="Follow nvictes">
+      <li><a href="https://www.tiktok.com/@nvictes" target="_blank" rel="noopener" aria-label="nvictes on TikTok">TikTok<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+      <li><a href="https://www.instagram.com/nvictes" target="_blank" rel="noopener" aria-label="nvictes on Instagram">Instagram<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+      <li><a href="https://www.youtube.com/@nvictes" target="_blank" rel="noopener" aria-label="nvictes on YouTube">YouTube<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+      <li><a href="https://x.com/nvictes" target="_blank" rel="noopener" aria-label="nvictes on X">X<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+    </ul>
   </div>
   <footer class="foot">
     <span>© 2026 nvictes</span>
-    <span class="muted">Sample copy — swap in your own.</span>
+    <a class="muted" href="mailto:nvictes@gmail.com">nvictes@gmail.com</a>
   </footer>
 </section>
 
