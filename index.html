@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nvictes</title>
+<meta name="claude:search" content="nvictes is a one-page brand website with a scroll-driven 3D chrome chain that winds through every section. The visitor scrolls through a hero wordmark, a manifesto, three pillars and a contact call to action while the chain slides along and reflects each section's light: white, red, then cyan. Dark, glossy, streetwear-style landing page.">
+<meta name="description" content="nvictes. Built link by link. Unbroken by design.">
+<meta name="theme-color" content="#050506">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@700;800&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+/* ---------- tokens: one dark mood, whatever data-theme the host sets ---------- */
+:root,
+:root[data-theme=light],
+:root[data-theme=dark],
+[data-theme=light],
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#050506;
+  --ink:#f1f1f3;
+  --muted:#9a9aa3;
+  --line:rgba(255,255,255,.08);
+  --card:rgba(10,10,12,.55);
+  --gutter:clamp(20px, 6vw, 96px);
+  --col:560px;
+  --display:"Unbounded","Arial Black","Helvetica Neue",Arial,system-ui,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --shadow:0 1px 2px rgba(0,0,0,.55), 0 0 22px rgba(0,0,0,.5);
+}
+:root{--accent-rgb:255 255 255}
+
+*{box-sizing:border-box;min-width:0}
+html{background:#050506;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;overflow-x:clip;
+  background:#050506;color:var(--ink);
+  font-family:var(--body);font-size:clamp(16px, .25vw + 15px, 17px);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+::selection{background:rgb(var(--accent-rgb) / .35);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+/* ---------- layer 0: colored atmosphere (engine drives --accent-rgb) ---------- */
+#glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;transition:none;
+  background:
+    radial-gradient(55% 60% at 74% 42%, rgb(var(--accent-rgb) / .17), transparent 72%),
+    radial-gradient(38% 42% at 96% 92%, rgb(var(--accent-rgb) / .12), transparent 70%),
+    radial-gradient(34% 30% at 6% 4%, rgb(var(--accent-rgb) / .07), transparent 70%),
+    #050506;
+}
+#glow::before{ /* film grain */
+  content:"";position:absolute;inset:0;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#glow::after{ /* vignette */
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(130% 95% at 62% 45%, transparent 38%, rgba(0,0,0,.55) 78%, rgba(0,0,0,.85) 100%);
+}
+@media (max-width:760px){
+  #glow{
+    background:
+      radial-gradient(90% 45% at 60% 45%, rgb(var(--accent-rgb) / .15), transparent 72%),
+      radial-gradient(70% 35% at 100% 100%, rgb(var(--accent-rgb) / .1), transparent 70%),
+      #050506;
+  }
+}
+
+/* ---------- layer 1: WebGL chain ---------- */
+#chain{
+  position:fixed;inset:0;width:100%;height:100%;z-index:1;
+  pointer-events:none;display:block;opacity:0;transition:opacity .8s;
+}
+.gl-on #chain{opacity:1}
+
+/* ---------- layer 3: header ---------- */
+.site-head{
+  position:fixed;top:0;left:0;right:0;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px var(--gutter) 22px;
+  background:linear-gradient(to bottom, rgba(5,5,6,.82), rgba(5,5,6,.45) 55%, rgba(5,5,6,0));
+  text-shadow:var(--shadow);
+}
+.brand{
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;
+  font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.03em;
+  text-decoration:none;color:var(--ink);
+}
+.brand-dot{
+  width:7px;height:7px;border-radius:50%;flex:none;margin-top:5px;
+  background:rgb(var(--accent-rgb));box-shadow:0 0 10px rgb(var(--accent-rgb) / .9);
+}
+.site-nav{display:flex;align-items:center;gap:4px}
+.site-nav a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
+  padding:0 12px;font-size:15px;font-weight:500;color:var(--ink);opacity:.82;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;
+  text-decoration-color:transparent;transition:opacity .2s, text-decoration-color .2s;
+}
+.site-nav a:hover{opacity:1;text-decoration-color:rgb(var(--accent-rgb))}
+@media (max-width:420px){
+  .brand{font-size:16px}
+  .site-nav{gap:0}
+  .site-nav a{padding:0 7px;font-size:13.5px}
+}
+
+/* ---------- layer 2: content ---------- */
+main{position:relative;z-index:2;background:transparent;text-shadow:var(--shadow)}
+.sec{
+  position:relative;
+  min-height:100vh;min-height:100svh;
+  display:grid;align-content:center;
+  padding:clamp(96px, 14vh, 150px) var(--gutter);
+  background:transparent;
+}
+.col{max-width:var(--col)}
+.sec h2{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(38px, 5.4vw, 72px);line-height:1.05;letter-spacing:-.035em;
+  text-wrap:balance;margin-bottom:28px;
+}
+.sec p{max-width:62ch;text-wrap:pretty}
+.sec p + p{margin-top:18px}
+.muted{color:var(--muted)}
+@media (max-width:760px){
+  main{--shadow:0 1px 2px rgba(0,0,0,.8), 0 0 14px rgba(0,0,0,.75), 0 0 34px rgba(0,0,0,.6)}
+}
+</style>
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div>
+<canvas id="chain" aria-hidden="true"></canvas>
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="nvictes, back to top">nvictes<span class="brand-dot" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#manifesto">Manifesto</a>
+    <a href="#pillars">Pillars</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+
+<style>
+.hero .wrap{overflow-x:clip;padding-block:.08em}
+.mega{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(56px, 15vw, 200px);line-height:.92;letter-spacing:-.04em;
+  white-space:nowrap;margin-left:-.04em;
+}
+.lede{
+  margin-top:clamp(18px, 2.4vw, 30px);
+  font-size:clamp(18px, 1.2vw + 12px, 24px);font-weight:500;line-height:1.35;
+}
+.cue{
+  position:absolute;left:var(--gutter);bottom:clamp(20px, 4vh, 40px);
+  display:inline-flex;align-items:center;gap:14px;min-height:44px;
+  font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;
+}
+.cue:hover{color:var(--ink)}
+.cue-line{position:relative;width:1px;height:44px;overflow:hidden;background:rgba(255,255,255,.16)}
+.cue-line::after{
+  content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;
+  background:linear-gradient(to bottom, transparent, rgb(var(--accent-rgb)));
+  animation:cue 1.8s cubic-bezier(.6,0,.4,1) infinite;
+}
+@keyframes cue{to{top:100%}}
+</style>
+<section data-light="white" id="top" class="sec hero" aria-label="Intro">
+  <div class="wrap">
+    <h1 class="mega">nvictes</h1>
+    <div class="col">
+      <p class="lede">Built link by link. Unbroken by design.</p>
+    </div>
+  </div>
+  <a class="cue" href="#manifesto">Scroll <span class="cue-line" aria-hidden="true"></span></a>
+</section>
+
+<section data-light="red" id="manifesto" class="sec">
+  <div class="col">
+    <h2>Every link holds.</h2>
+    <p>Pressure finds the weak point. So we don't leave one. Everything we make is built to take weight, wear and time, and still look sharp when it's carrying the load.</p>
+    <p class="muted">Discipline is the quiet part: the reps nobody films, the details nobody asks for. That's why nvictes doesn't snap when it counts. We bend, we take the strain, and we keep moving.</p>
+  </div>
+</section>
+
+<style>
+.pillars{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pillar{
+  padding:22px 24px;border-radius:16px;
+  background:var(--card);border:1px solid var(--line);
+  transition:border-color .3s;
+}
+.pillar:hover{border-color:rgb(var(--accent-rgb) / .4)}
+.pillar h3{
+  font-family:var(--display);font-weight:700;font-size:20px;line-height:1.1;letter-spacing:-.02em;
+  margin-bottom:8px;
+}
+.pillar p{color:#c4c4cb}
+</style>
+<section data-light="cyan" id="pillars" class="sec">
+  <div class="col">
+    <h2>What we're made of.</h2>
+    <ul class="pillars">
+      <li class="pillar"><h3>Pressure</h3><p>We're shaped under load. Weight is the point, not the problem.</p></li>
+      <li class="pillar"><h3>Discipline</h3><p>Small reps, every day, done right when nobody's watching.</p></li>
+      <li class="pillar"><h3>Loyalty</h3><p>We don't drop the people who hold us up. One link, one chain.</p></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.end{grid-template-rows:1fr auto;align-content:stretch;padding-bottom:28px}
+.end .col{align-self:center}
+.pill{
+  display:inline-flex;align-items:center;gap:12px;margin-top:34px;
+  min-height:60px;padding:0 30px 0 34px;border-radius:999px;
+  background:var(--ink);color:#050506;text-shadow:none;
+  font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none;
+  box-shadow:0 10px 40px rgba(0,0,0,.45), 0 0 0 0 rgb(var(--accent-rgb) / 0);
+  transition:transform .25s, box-shadow .25s;
+}
+.pill:hover{transform:translateY(-2px);box-shadow:0 14px 44px rgba(0,0,0,.5), 0 0 0 4px rgb(var(--accent-rgb) / .28)}
+.pill svg{width:18px;height:18px;flex:none}
+.foot{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;
+  margin-top:72px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:14px;
+}
+</style>
+<section data-light="white" id="contact" class="sec end">
+  <div class="col">
+    <h2>Join the chain.</h2>
+    <p>Drops, collabs or just a conversation. One message is all it takes to start.</p>
+    <a class="pill" href="#top">Get in touch
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <footer class="foot">
+    <span>© 2026 nvictes</span>
+    <span class="muted">Sample copy — swap in your own.</span>
+  </footer>
+</section>
+
+</main>
+<style>
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<script type="module">
+// nvictes — scroll-driven chrome chain (three@0.170.0)
+import * as THREE from 'three';
+
+const N = 80; // links (one InstancedMesh, one draw call)
+const COLORS = { white: [255, 255, 255], red: [255, 38, 38], cyan: [80, 220, 255] };
+const BASE_INNER = 1.216; // inner length of base link = 2·(0.5−0.12)·1.6
+
+// Deterministic pseudo-random in [0,1)
+const hash = (i) => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+const to255 = (v) => Math.round(THREE.MathUtils.clamp(v, 0, 1) * 255);
+
+export function initChain(canvas, sections) {
+  try {
+    return setup(canvas, Array.from(sections || []));
+  } catch (err) {
+    console.warn('[nvictes] chain disabled:', err);
+    return { rebuild() {}, dispose() {} };
+  }
+}
+
+function setup(canvas, sections) {
+  const root = document.documentElement;
+  const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  let alive = true;
+
+  // ---------- renderer / scene / camera ----------
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.0;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, innerWidth / Math.max(1, innerHeight), 0.1, 200);
+  camera.position.set(0, 0, 18);
+  scene.add(camera);
+
+  // ---------- lights (parented to camera, tinted by section colour) ----------
+  const cur = new THREE.Color(1, 1, 1);
+  const target = new THREE.Color(1, 1, 1);
+  const dir = new THREE.DirectionalLight(0xffffff, 2.2);
+  dir.position.set(6, 8, 6);
+  dir.target.position.set(0, 0, -18);
+  const p1 = new THREE.PointLight(0xffffff, 40, 0, 2);
+  p1.position.set(-8, 3, -14);
+  const p2 = new THREE.PointLight(0xffffff, 40, 0, 2);
+  p2.position.set(8, -4, -14);
+  camera.add(dir, dir.target, p1, p2);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.08));
+
+  // ---------- environment scene (baked via PMREM) ----------
+  const envScene = new THREE.Scene();
+  const envDisposables = [];
+  const keep = (...items) => { envDisposables.push(...items); return items[0]; };
+
+  const roomGeo = keep(new THREE.BoxGeometry(60, 60, 60));
+  const roomMat = keep(new THREE.MeshBasicMaterial({ color: 0x0a0a0c, side: THREE.BackSide }));
+  envScene.add(new THREE.Mesh(roomGeo, roomMat));
+
+  // Two narrow white softboxes, above-front, aimed at the origin
+  const softGeo = keep(new THREE.PlaneGeometry(1.2, 10));
+  const softMat = keep(new THREE.MeshBasicMaterial({
+    color: new THREE.Color(0xffffff).multiplyScalar(5), side: THREE.DoubleSide, toneMapped: false,
+  }));
+  for (const x of [-2.5, 2.5]) {
+    const m = new THREE.Mesh(softGeo, softMat);
+    m.position.set(x, 8, 10);
+    m.lookAt(0, 0, 0);
+    envScene.add(m);
+  }
+
+  // Three larger coloured panels (left, right, top-back); colour = cur × 4
+  const panelGeo = keep(new THREE.PlaneGeometry(12, 16));
+  const panelMats = [[-16, 0, 2], [16, 0, 2], [0, 12, -16]].map((p) => {
+    const mat = keep(new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false }));
+    const m = new THREE.Mesh(panelGeo, mat);
+    m.position.set(p[0], p[1], p[2]);
+    m.lookAt(0, 0, 0);
+    envScene.add(m);
+    return mat;
+  });
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const baked = new THREE.Color();
+  let envRT = null;
+  let lastBakeFrame = -10;
+  function bake() {
+    for (const mat of panelMats) mat.color.copy(cur).multiplyScalar(4);
+    const rt = pmrem.fromScene(envScene, 0.02);
+    scene.environment = rt.texture;
+    if (envRT) envRT.dispose();
+    envRT = rt;
+    baked.copy(cur);
+  }
+
+  // ---------- chain mesh ----------
+  const geometry = new THREE.TorusGeometry(0.5, 0.12, 20, 56);
+  geometry.scale(1, 1.6, 1); // long axis = local +Y
+  const material = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.2 });
+  const mesh = new THREE.InstancedMesh(geometry, material, N);
+  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+
+  // ---------- layout state ----------
+  let vw = innerWidth, vh = innerHeight;
+  let worldH = 1, k = 1, W = 1;
+  let curve = null, L = 1, s = 1;
+  let offset = 0, lastOffset = NaN, dirty = true;
+
+  // Path points from section document boxes (page px → world units)
+  function buildCurve() {
+    const sy = scrollY;
+    const docH = root.scrollHeight;
+    const wide = vw / Math.max(1, vh) > 1;
+    const pts = [new THREE.Vector3(0.15 * W, 0.8 * worldH, 0)]; // off-screen above
+    let idx = 0;
+    sections.forEach((sec, si) => {
+      const r = sec.getBoundingClientRect();
+      const top = r.top + sy;
+      const h = r.height;
+      const n = h > 1.5 * vh ? 3 : 2;
+      for (let m = 0; m < n; m++) {
+        const side = idx % 2 === 0 ? 1 : -1;
+        const y = -(top + (h * (m + 0.5)) / n) * k;
+        let x;
+        if (wide) x = si > 0 && m === 0 ? -0.25 * W : 0.2 * W + side * 0.2 * W; // swing across at boundaries
+        else x = side * 0.26 * W;
+        pts.push(new THREE.Vector3(x, y, side * (1.5 + hash(idx))));
+        idx++;
+      }
+    });
+    pts.push(new THREE.Vector3(0.15 * W, -docH * k - 0.8 * worldH, 0)); // off-screen below
+    curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+    curve.arcLengthDivisions = 2000;
+    curve.updateArcLengths();
+    L = curve.getLength();
+    s = THREE.MathUtils.clamp(L / N / (BASE_INNER * 0.96), 0.7, 1.7);
+  }
+
+  function rebuild() {
+    if (!alive) return;
+    vw = innerWidth; vh = innerHeight;
+    const aspect = vw / Math.max(1, vh);
+    worldH = 2 * 18 * Math.tan(THREE.MathUtils.degToRad(35 / 2));
+    k = worldH / Math.max(1, vh);
+    W = worldH * aspect;
+    camera.aspect = aspect;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, vw < 700 ? 1.75 : 2));
+    renderer.setSize(vw, vh, false);
+    buildCurve();
+    dirty = true;
+  }
+
+  // ---------- instance matrices ----------
+  const m4 = new THREE.Matrix4();
+  const P = new THREE.Vector3(), T = new THREE.Vector3(), X = new THREE.Vector3();
+  const Z = new THREE.Vector3(), nX = new THREE.Vector3(), S = new THREE.Vector3();
+  const REF = new THREE.Vector3(0, 0, 1), REF_FALLBACK = new THREE.Vector3(1, 0, 0);
+  function updateLinks() {
+    S.set(s, s, s);
+    for (let i = 0; i < N; i++) {
+      const t = (((i / N + offset) % 1) + 1) % 1;
+      curve.getPointAt(t, P);
+      curve.getTangentAt(t, T);
+      X.crossVectors(T, REF);
+      if (X.lengthSq() < 1e-6) X.crossVectors(T, REF_FALLBACK);
+      X.normalize();
+      Z.crossVectors(X, T);
+      // Odd links rotated 90° about the tangent → basis (Z, Y, -X)
+      if (i & 1) m4.makeBasis(Z, T, nX.copy(X).negate());
+      else m4.makeBasis(X, T, Z);
+      m4.scale(S);
+      m4.setPosition(P);
+      mesh.setMatrixAt(i, m4);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+
+  // Active section = contains viewport centre, else nearest
+  function sectionRGB() {
+    const mid = innerHeight / 2;
+    let best = null, bestD = Infinity;
+    for (const sec of sections) {
+      const r = sec.getBoundingClientRect();
+      const d = mid < r.top ? r.top - mid : mid > r.bottom ? mid - r.bottom : 0;
+      if (d < bestD) { bestD = d; best = sec; if (d === 0) break; }
+    }
+    return COLORS[best && best.dataset.light] || COLORS.white;
+  }
+  function setTarget() {
+    const c = sectionRGB();
+    target.setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace);
+  }
+
+  // ---------- pointer parallax (mouse only) ----------
+  let px = 0, pxT = 0;
+  const onPointer = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    pxT = ((e.clientX / Math.max(1, vw)) * 2 - 1) * 0.25;
+  };
+
+  // ---------- loop ----------
+  const rgb = { r: 1, g: 1, b: 1 };
+  let accent = '';
+  let raf = 0, last = 0, frame = 0, shown = false;
+
+  function tick(now) {
+    if (!alive || document.hidden) { raf = 0; return; }
+    raf = requestAnimationFrame(tick);
+    const dt = last ? Math.min((now - last) / 1000, 0.05) : 1 / 60;
+    last = now;
+    frame++;
+    const reduce = reduceMQ.matches;
+    const sy = scrollY;
+
+    // Scroll → chain offset
+    const goal = (sy / Math.max(1, root.scrollHeight - innerHeight)) * 0.35;
+    offset = reduce ? goal : offset + (goal - offset) * (1 - Math.exp(-dt * 6));
+    if (dirty || Math.abs(offset - lastOffset) > 1e-6) {
+      updateLinks();
+      lastOffset = offset;
+      dirty = false;
+    }
+
+    // Camera follows page scroll; optional parallax
+    px += ((reduce ? 0 : pxT) - px) * (reduce ? 1 : 1 - Math.exp(-dt * 4));
+    camera.position.x = px;
+    camera.position.y = -(sy + innerHeight / 2) * k;
+
+    // Section colour → lights, env, CSS accent
+    setTarget();
+    cur.lerp(target, 1 - Math.exp(-dt * 3.5));
+    dir.color.copy(cur); p1.color.copy(cur); p2.color.copy(cur);
+    const diff = Math.abs(cur.r - baked.r) + Math.abs(cur.g - baked.g) + Math.abs(cur.b - baked.b);
+    if (diff > 0.003 && frame - lastBakeFrame >= 2) { bake(); lastBakeFrame = frame; }
+    cur.getRGB(rgb, THREE.SRGBColorSpace);
+    const str = `${to255(rgb.r)} ${to255(rgb.g)} ${to255(rgb.b)}`;
+    if (str !== accent) { accent = str; root.style.setProperty('--accent-rgb', str); }
+
+    renderer.render(scene, camera);
+    if (!shown) { shown = true; root.classList.add('gl-on'); }
+  }
+
+  const onVis = () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    if (!document.hidden && alive) { last = 0; raf = requestAnimationFrame(tick); }
+  };
+
+  // ---------- rebuild triggers ----------
+  let rzTimer = 0;
+  const schedule = () => { clearTimeout(rzTimer); rzTimer = setTimeout(rebuild, 120); };
+  const onLoad = () => rebuild();
+  addEventListener('resize', schedule);
+  addEventListener('load', onLoad);
+  addEventListener('pointermove', onPointer, { passive: true });
+  document.addEventListener('visibilitychange', onVis);
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
+  if (ro) ro.observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => rebuild());
+
+  // ---------- start ----------
+  rebuild();
+  setTarget();
+  cur.copy(target);
+  bake();
+  raf = requestAnimationFrame(tick);
+
+  function dispose() {
+    if (!alive) return;
+    alive = false;
+    cancelAnimationFrame(raf);
+    clearTimeout(rzTimer);
+    removeEventListener('resize', schedule);
+    removeEventListener('load', onLoad);
+    removeEventListener('pointermove', onPointer);
+    document.removeEventListener('visibilitychange', onVis);
+    if (ro) ro.disconnect();
+    scene.environment = null;
+    geometry.dispose();
+    material.dispose();
+    mesh.dispose();
+    if (envRT) envRT.dispose();
+    pmrem.dispose();
+    envDisposables.forEach((d) => d.dispose());
+    renderer.dispose();
+    if (window.__nvictesChain && window.__nvictesChain.renderer === renderer) delete window.__nvictesChain;
+  }
+
+  window.__nvictesChain = {
+    renderer, scene, camera, mesh,
+    getState: () => ({ offset, color: cur.getHexString(), links: N, scale: s, curveLength: L }),
+  };
+
+  return { rebuild, dispose };
+}
+
+try { initChain(document.getElementById('chain'), document.querySelectorAll('[data-light]')); }
+catch (e) { console.warn('nvictes chain disabled:', e); }
+</script>
+</body>
+</html>
