@@ -244,6 +244,17 @@ main{position:relative;z-index:2;background:transparent;text-shadow:var(--shadow
 .socials a:hover{transform:translateY(-2px);border-color:rgb(var(--accent-rgb) / .55);box-shadow:0 0 0 3px rgb(var(--accent-rgb) / .14), 0 8px 26px rgba(0,0,0,.45)}
 .socials svg{width:13px;height:13px;flex:none;opacity:.6;transition:transform .25s, opacity .25s}
 .socials a:hover svg{transform:translate(2px,-2px);opacity:1}
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:5;
+  transform:translate(-50%, 16px);opacity:0;pointer-events:none;
+  padding:14px 22px;border-radius:999px;max-width:calc(100vw - 32px);
+  background:rgba(10,10,12,.82);border:1px solid rgb(var(--accent-rgb) / .45);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 0 0 3px rgb(var(--accent-rgb) / .12), 0 12px 40px rgba(0,0,0,.55);
+  font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.03em;color:var(--ink);
+  white-space:nowrap;transition:opacity .25s, transform .25s;
+}
+.toast.show{opacity:1;transform:translate(-50%, 0)}
 </style>
 <section data-light="white" id="contact" class="sec end">
   <div class="col">
@@ -266,6 +277,32 @@ main{position:relative;z-index:2;background:transparent;text-shadow:var(--shadow
 </section>
 
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var email = 'nvictes@gmail.com';
+  var toast = document.getElementById('toast');
+  var hideTimer = 0;
+  function show(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(
+          function () { show('Email copied \u00b7 ' + email); },
+          function () { show('Email us \u00b7 ' + email); }
+        );
+      } else {
+        show('Email us \u00b7 ' + email);
+      }
+    });
+  });
+})();
+</script>
 <style>
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
